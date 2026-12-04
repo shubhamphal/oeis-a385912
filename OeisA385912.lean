@@ -1932,7 +1932,7 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
     (hV0 : PowerSeries.coeff 0 V = 1) (htV : t * V = PowerSeries.X)
     (F : PowerSeries ℚ) (n : ℕ) :
     PowerSeries.coeff n F =
-      PowerSeries.coeff n (F.subst t * PowerSeries.derivative ℚ t * V ^ (n + 1)) := by
+      PowerSeries.coeff n (F.subst t * PowerSeries.derivative t * V ^ (n + 1)) := by
   have ht0 : PowerSeries.coeff 0 t = 0 := by
     have h := congr_arg (PowerSeries.coeff 0) htV
     simpa [PowerSeries.coeff_zero_eq_constantCoeff,
@@ -1943,28 +1943,28 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
       Finset.sum_range_succ, Finset.sum_range_one, ht0, zero_mul, zero_add, hV0, mul_one,
       PowerSeries.coeff_X, if_pos rfl] at h
     exact h
-  have hdt0 : PowerSeries.coeff 0 (PowerSeries.derivative ℚ t) = 1 := by
+  have hdt0 : PowerSeries.coeff 0 (PowerSeries.derivative t) = 1 := by
     rw [PowerSeries.coeff_derivative, ht1, Nat.cast_zero, zero_add, mul_one]
-  have hd_rel : PowerSeries.derivative ℚ t * V ^ 2 =
-      V - PowerSeries.X * PowerSeries.derivative ℚ V := by
-    have hd := congr_arg (PowerSeries.derivative ℚ) htV
-    have hdX : PowerSeries.derivative ℚ (PowerSeries.X : PowerSeries ℚ) = 1 := by
+  have hd_rel : PowerSeries.derivative t * V ^ 2 =
+      V - PowerSeries.X * PowerSeries.derivative V := by
+    have hd := congr_arg (PowerSeries.derivative (R := ℚ)) htV
+    have hdX : PowerSeries.derivative (PowerSeries.X : PowerSeries ℚ) = 1 := by
       refine PowerSeries.ext fun i => ?_
       rw [PowerSeries.coeff_derivative, PowerSeries.coeff_X, PowerSeries.coeff_one]
       rcases i with _ | i' <;> simp
     rw [Derivation.leibniz, hdX] at hd
-    change t * PowerSeries.derivative ℚ V + V * PowerSeries.derivative ℚ t = 1 at hd
-    calc PowerSeries.derivative ℚ t * V ^ 2
-        = (1 - t * PowerSeries.derivative ℚ V) * V := by
-            have h' : V * PowerSeries.derivative ℚ t = 1 - t * PowerSeries.derivative ℚ V :=
+    change t * PowerSeries.derivative V + V * PowerSeries.derivative t = 1 at hd
+    calc PowerSeries.derivative t * V ^ 2
+        = (1 - t * PowerSeries.derivative V) * V := by
+            have h' : V * PowerSeries.derivative t = 1 - t * PowerSeries.derivative V :=
               eq_sub_of_add_eq' hd
-            calc PowerSeries.derivative ℚ t * V ^ 2
-                = (V * PowerSeries.derivative ℚ t) * V := by ring
-              _ = (1 - t * PowerSeries.derivative ℚ V) * V := by rw [h']
-      _ = V - (t * V) * PowerSeries.derivative ℚ V := by ring
-      _ = V - PowerSeries.X * PowerSeries.derivative ℚ V := by rw [htV]
+            calc PowerSeries.derivative t * V ^ 2
+                = (V * PowerSeries.derivative t) * V := by ring
+              _ = (1 - t * PowerSeries.derivative V) * V := by rw [h']
+      _ = V - (t * V) * PowerSeries.derivative V := by ring
+      _ = V - PowerSeries.X * PowerSeries.derivative V := by rw [htV]
   have hmon : ∀ k : ℕ,
-      PowerSeries.coeff n (t ^ k * PowerSeries.derivative ℚ t * V ^ (n + 1)) =
+      PowerSeries.coeff n (t ^ k * PowerSeries.derivative t * V ^ (n + 1)) =
         if k = n then 1 else 0 := by
     intro k
     rcases lt_trichotomy k n with hlt | rfl | hgt
@@ -1973,16 +1973,16 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
       have hm1 : 1 ≤ m := by omega
       have hmn : k + m = n := by omega
       let P : PowerSeries ℚ := PowerSeries.X ^ k * V ^ m
-      have hdX : PowerSeries.derivative ℚ (PowerSeries.X : PowerSeries ℚ) = 1 := by
+      have hdX : PowerSeries.derivative (PowerSeries.X : PowerSeries ℚ) = 1 := by
         refine PowerSeries.ext fun i => ?_
         rw [PowerSeries.coeff_derivative, PowerSeries.coeff_X, PowerSeries.coeff_one]
         rcases i with _ | i' <;> simp
-      have hXdP : PowerSeries.X * PowerSeries.derivative ℚ P =
+      have hXdP : PowerSeries.X * PowerSeries.derivative P =
           PowerSeries.C (k : ℚ) * P + PowerSeries.C (m : ℚ) *
-            (PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative ℚ V) := by
-        have hleib : PowerSeries.derivative ℚ P =
-            PowerSeries.X ^ k * PowerSeries.derivative ℚ (V ^ m) +
-              V ^ m * PowerSeries.derivative ℚ (PowerSeries.X ^ k) :=
+            (PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative V) := by
+        have hleib : PowerSeries.derivative P =
+            PowerSeries.X ^ k * PowerSeries.derivative (V ^ m) +
+              V ^ m * PowerSeries.derivative (PowerSeries.X ^ k) :=
           Derivation.leibniz _ (PowerSeries.X ^ k) (V ^ m)
         rw [hleib, PowerSeries.derivative_pow V m,
           PowerSeries.derivative_pow (PowerSeries.X : PowerSeries ℚ) k, hdX, mul_one]
@@ -1994,16 +1994,16 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
             ring
         simp only [P, map_natCast]
         calc PowerSeries.X * (PowerSeries.X ^ k * ((m : PowerSeries ℚ) * V ^ (m - 1) *
-                PowerSeries.derivative ℚ V) +
+                PowerSeries.derivative V) +
                 V ^ m * ((k : PowerSeries ℚ) * PowerSeries.X ^ (k - 1)))
             = V ^ m * (PowerSeries.X * ((k : PowerSeries ℚ) * PowerSeries.X ^ (k - 1))) +
                 (m : PowerSeries ℚ) * (PowerSeries.X ^ (k + 1) * V ^ (m - 1) *
-                  PowerSeries.derivative ℚ V) := by rw [pow_succ']; ring
+                  PowerSeries.derivative V) := by rw [pow_succ']; ring
           _ = (k : PowerSeries ℚ) * (PowerSeries.X ^ k * V ^ m) +
                 (m : PowerSeries ℚ) * (PowerSeries.X ^ (k + 1) * V ^ (m - 1) *
-                  PowerSeries.derivative ℚ V) := by rw [← hxpow]; ring
-      have hid : PowerSeries.C (m : ℚ) * (t ^ k * PowerSeries.derivative ℚ t * V ^ (n + 1)) =
-          PowerSeries.C (n : ℚ) * P - PowerSeries.X * PowerSeries.derivative ℚ P := by
+                  PowerSeries.derivative V) := by rw [← hxpow]; ring
+      have hid : PowerSeries.C (m : ℚ) * (t ^ k * PowerSeries.derivative t * V ^ (n + 1)) =
+          PowerSeries.C (n : ℚ) * P - PowerSeries.X * PowerSeries.derivative P := by
         have hvsplit : V ^ (n + 1) = V ^ k * V ^ (m - 1) * V ^ 2 := by
           rw [← pow_add, ← pow_add]
           congr 1
@@ -2013,17 +2013,17 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
           congr 1
           omega
         have htk : t ^ k * V ^ k = PowerSeries.X ^ k := by rw [← mul_pow, htV]
-        have hrew : t ^ k * PowerSeries.derivative ℚ t * V ^ (n + 1) =
-            P - PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative ℚ V := by
-          calc t ^ k * PowerSeries.derivative ℚ t * V ^ (n + 1)
-              = (t ^ k * V ^ k) * V ^ (m - 1) * (PowerSeries.derivative ℚ t * V ^ 2) := by
+        have hrew : t ^ k * PowerSeries.derivative t * V ^ (n + 1) =
+            P - PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative V := by
+          calc t ^ k * PowerSeries.derivative t * V ^ (n + 1)
+              = (t ^ k * V ^ k) * V ^ (m - 1) * (PowerSeries.derivative t * V ^ 2) := by
                   rw [hvsplit]; ring
             _ = PowerSeries.X ^ k * V ^ (m - 1) *
-                  (V - PowerSeries.X * PowerSeries.derivative ℚ V) := by rw [htk, hd_rel]
+                  (V - PowerSeries.X * PowerSeries.derivative V) := by rw [htk, hd_rel]
             _ = PowerSeries.X ^ k * (V ^ (m - 1) * V) -
-                  PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative ℚ V := by
+                  PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative V := by
                   rw [pow_succ']; ring
-            _ = P - PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative ℚ V := by
+            _ = P - PowerSeries.X ^ (k + 1) * V ^ (m - 1) * PowerSeries.derivative V := by
                   rw [hvm]
         have hnkm : PowerSeries.C (n : ℚ) =
             PowerSeries.C (k : ℚ) + PowerSeries.C (m : ℚ) := by
@@ -2033,7 +2033,7 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
       have hc := congr_arg (PowerSeries.coeff n) hid
       have hn1 : 1 ≤ n := by omega
       rw [PowerSeries.coeff_C_mul, map_sub, PowerSeries.coeff_C_mul] at hc
-      have hxc : PowerSeries.coeff n (PowerSeries.X * PowerSeries.derivative ℚ P) =
+      have hxc : PowerSeries.coeff n (PowerSeries.X * PowerSeries.derivative P) =
           (n : ℚ) * PowerSeries.coeff n P := by
         rcases n with _ | n'
         · omega
@@ -2044,11 +2044,11 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
       have hm_ne : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
       exact (mul_eq_zero.mp hc).resolve_left hm_ne
     · rw [if_pos rfl]
-      have hrew : t ^ k * PowerSeries.derivative ℚ t * V ^ (k + 1) =
-          PowerSeries.X ^ k * (PowerSeries.derivative ℚ t * V) := by
-        calc t ^ k * PowerSeries.derivative ℚ t * V ^ (k + 1)
-            = (t * V) ^ k * (PowerSeries.derivative ℚ t * V) := by rw [pow_succ, mul_pow]; ring
-          _ = PowerSeries.X ^ k * (PowerSeries.derivative ℚ t * V) := by rw [htV]
+      have hrew : t ^ k * PowerSeries.derivative t * V ^ (k + 1) =
+          PowerSeries.X ^ k * (PowerSeries.derivative t * V) := by
+        calc t ^ k * PowerSeries.derivative t * V ^ (k + 1)
+            = (t * V) ^ k * (PowerSeries.derivative t * V) := by rw [pow_succ, mul_pow]; ring
+          _ = PowerSeries.X ^ k * (PowerSeries.derivative t * V) := by rw [htV]
       rw [hrew, coeff_X_pow_mul_gen, if_pos le_rfl, Nat.sub_self,
         PowerSeries.coeff_zero_eq_constantCoeff, map_mul,
         ← PowerSeries.coeff_zero_eq_constantCoeff, hdt0, hV0, mul_one]
@@ -2065,8 +2065,8 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
     intro j hj
     rw [coeff_subst_eq_sum ht0 F j (n + 1) (by omega)]
     simp only [G, map_sum, PowerSeries.coeff_C_mul]
-  have hprod_eq : PowerSeries.coeff n (F.subst t * PowerSeries.derivative ℚ t * V ^ (n + 1)) =
-      PowerSeries.coeff n (G * PowerSeries.derivative ℚ t * V ^ (n + 1)) := by
+  have hprod_eq : PowerSeries.coeff n (F.subst t * PowerSeries.derivative t * V ^ (n + 1)) =
+      PowerSeries.coeff n (G * PowerSeries.derivative t * V ^ (n + 1)) := by
     rw [mul_assoc, mul_assoc, PowerSeries.coeff_mul, PowerSeries.coeff_mul]
     refine Finset.sum_congr rfl fun p hp => ?_
     have hs : p.1 + p.2 = n := Finset.mem_antidiagonal.mp hp
@@ -2075,7 +2075,7 @@ private theorem coeff_eq_lagrange {t V : PowerSeries ℚ}
   simp only [G, Finset.sum_mul, mul_assoc, map_sum, PowerSeries.coeff_C_mul]
   have hsimp : ∀ k ∈ Finset.range (n + 1),
       PowerSeries.coeff k F *
-        PowerSeries.coeff n (t ^ k * (PowerSeries.derivative ℚ t * V ^ (n + 1))) =
+        PowerSeries.coeff n (t ^ k * (PowerSeries.derivative t * V ^ (n + 1))) =
         if k = n then PowerSeries.coeff n F else 0 := by
     intro k _
     rw [← mul_assoc, hmon k]
@@ -2098,26 +2098,26 @@ private theorem tParamQ_mul_vParamQ : tParamQ * vParamQ = PowerSeries.X := by
   exact h
 
 private theorem deriv_tParamQ_mul_vParamQ_sq :
-    PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2 =
+    PowerSeries.derivative tParamQ * vParamQ ^ 2 =
       (1 - 2 * PowerSeries.X) * (1 + PowerSeries.X) ^ 2 := by
-  have hd := congr_arg (PowerSeries.derivative ℚ) tParamQ_mul_vParamQ
-  have hdX : PowerSeries.derivative ℚ (PowerSeries.X : PowerSeries ℚ) = 1 := by
+  have hd := congr_arg (PowerSeries.derivative (R := ℚ)) tParamQ_mul_vParamQ
+  have hdX : PowerSeries.derivative (PowerSeries.X : PowerSeries ℚ) = 1 := by
     refine PowerSeries.ext fun i => ?_
     rw [PowerSeries.coeff_derivative, PowerSeries.coeff_X, PowerSeries.coeff_one]
     rcases i with _ | i' <;> simp
-  have hd1X : PowerSeries.derivative ℚ (1 + PowerSeries.X : PowerSeries ℚ) = 1 := by
+  have hd1X : PowerSeries.derivative (1 + PowerSeries.X : PowerSeries ℚ) = 1 := by
     rw [map_add, PowerSeries.derivative_one, hdX, zero_add]
-  have hdV : PowerSeries.derivative ℚ vParamQ = 3 * (1 + PowerSeries.X) ^ 2 := by
+  have hdV : PowerSeries.derivative vParamQ = 3 * (1 + PowerSeries.X) ^ 2 := by
     unfold vParamQ
     rw [PowerSeries.derivative_pow, hd1X, mul_one]
     norm_num
   rw [Derivation.leibniz, hdX, hdV] at hd
-  change tParamQ * (3 * (1 + PowerSeries.X) ^ 2) + vParamQ * PowerSeries.derivative ℚ tParamQ = 1
+  change tParamQ * (3 * (1 + PowerSeries.X) ^ 2) + vParamQ * PowerSeries.derivative tParamQ = 1
     at hd
-  have h' : vParamQ * PowerSeries.derivative ℚ tParamQ =
+  have h' : vParamQ * PowerSeries.derivative tParamQ =
       1 - tParamQ * (3 * (1 + PowerSeries.X) ^ 2) := eq_sub_of_add_eq' hd
-  calc PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2
-      = (vParamQ * PowerSeries.derivative ℚ tParamQ) * vParamQ := by ring
+  calc PowerSeries.derivative tParamQ * vParamQ ^ 2
+      = (vParamQ * PowerSeries.derivative tParamQ) * vParamQ := by ring
     _ = (1 - tParamQ * (3 * (1 + PowerSeries.X) ^ 2)) * vParamQ := by rw [h']
     _ = vParamQ - 3 * (tParamQ * vParamQ) * (1 + PowerSeries.X) ^ 2 := by ring
     _ = (1 + PowerSeries.X) ^ 3 - 3 * PowerSeries.X * (1 + PowerSeries.X) ^ 2 := by
@@ -2151,15 +2151,15 @@ theorem oeisA385910_main_diag (n : ℕ) :
     have hV0 : PowerSeries.coeff 0 vParamQ = 1 := by
       simp [vParamQ, PowerSeries.coeff_zero_eq_constantCoeff]
     have hlag := coeff_eq_lagrange hV0 tParamQ_mul_vParamQ D0Q n
-    have hprod : D0Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1) =
+    have hprod : D0Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1) =
         (1 - 2 * PowerSeries.X) * (1 + PowerSeries.X) ^ (3 * n) := by
       have hv : vParamQ ^ (n + 1) = vParamQ ^ 2 * (1 + PowerSeries.X) ^ (3 * (n - 1)) := by
         unfold vParamQ
         rw [← pow_mul, ← pow_mul, ← pow_add]
         congr 1
         omega
-      calc D0Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1)
-          = (1 + PowerSeries.X) * (PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2) *
+      calc D0Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1)
+          = (1 + PowerSeries.X) * (PowerSeries.derivative tParamQ * vParamQ ^ 2) *
               (1 + PowerSeries.X) ^ (3 * (n - 1)) := by rw [hsub, hv]; ring
         _ = (1 - 2 * PowerSeries.X) *
               ((1 + PowerSeries.X) ^ 3 * (1 + PowerSeries.X) ^ (3 * (n - 1))) := by
@@ -2532,18 +2532,18 @@ theorem oeisA385912_eq_neg_subdiag (n : ℕ) (hn : 1 ≤ n) :
   rw [hc_lhs] at hlag
   rcases eq_or_lt_of_le hn with rfl | hn2
   · have hprod1 : (1 + PowerSeries.X : PowerSeries ℚ) *
-        (negD1Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2) =
+        (negD1Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ 2) =
         PowerSeries.X * (1 + 3 * PowerSeries.X) ^ 2 := by
       apply hcancel
       calc (1 - 2 * PowerSeries.X) * ((1 + PowerSeries.X) *
-              (negD1Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2))
+              (negD1Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ 2))
           = ((1 - 2 * PowerSeries.X) * (1 + PowerSeries.X) ^ 3 * negD1Q.subst tParamQ) *
               (1 - 2 * PowerSeries.X) := by
               rw [mul_assoc (negD1Q.subst tParamQ), deriv_tParamQ_mul_vParamQ_sq]; ring
         _ = (1 - 2 * PowerSeries.X) * (PowerSeries.X * (1 + 3 * PowerSeries.X) ^ 2) := by
               rw [hparamQ]; ring
     have hc1 := congr_arg (PowerSeries.coeff 1) hprod1
-    set W := negD1Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2
+    set W := negD1Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ 2
     have hW0 : PowerSeries.coeff 0 W = 0 := by
       have hc0 := congr_arg (PowerSeries.coeff 0) hprod1
       simpa [PowerSeries.coeff_zero_eq_constantCoeff] using hc0
@@ -2556,7 +2556,7 @@ theorem oeisA385912_eq_neg_subdiag (n : ℕ) (hn : 1 ≤ n) :
     have ha1 : oeisA385912 1 = 1 := by simp [oeisA385912]
     rw [ha1]
     exact_mod_cast hlag
-  · have hprodn : negD1Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1) =
+  · have hprodn : negD1Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1) =
         PowerSeries.X * ((1 + 3 * PowerSeries.X) ^ 2 *
           (1 + PowerSeries.X) ^ (3 * n - 4)) := by
       apply hcancel
@@ -2573,9 +2573,9 @@ theorem oeisA385912_eq_neg_subdiag (n : ℕ) (hn : 1 ≤ n) :
         congr 1
         omega
       calc (1 + PowerSeries.X) * ((1 - 2 * PowerSeries.X) *
-              (negD1Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1)))
+              (negD1Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1)))
           = (1 + PowerSeries.X) * ((1 - 2 * PowerSeries.X) * (negD1Q.subst tParamQ *
-              (PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2) *
+              (PowerSeries.derivative tParamQ * vParamQ ^ 2) *
                 (1 + PowerSeries.X) ^ (3 * (n - 1)))) := by rw [hv]; ring
         _ = (1 - 2 * PowerSeries.X) ^ 2 * negD1Q.subst tParamQ *
               ((1 + PowerSeries.X) ^ 3 * (1 + PowerSeries.X) ^ (3 * (n - 1))) := by
@@ -3347,7 +3347,7 @@ theorem oeisA385910_second_subdiag :
   let g2 : PowerSeries ℚ := PowerSeries.mk fun j => ((j + 1 : ℚ) * (2 : ℚ) ^ j)
   let C9 : PowerSeries ℚ :=
     ∑ i ∈ Finset.range 10, PowerSeries.C (secondSubdiagCoeff i : ℚ) * PowerSeries.X ^ i
-  have hprod : D2Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1) =
+  have hprod : D2Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1) =
       PowerSeries.X * (g2 * (C9 * (1 + PowerSeries.X) ^ (3 * n - 8))) := by
     apply hcancel_w
     apply hcancel_u 5
@@ -3363,9 +3363,9 @@ theorem oeisA385910_second_subdiag :
       congr 1
       omega
     calc (1 + PowerSeries.X) ^ 5 * ((1 - 2 * PowerSeries.X) ^ 3 *
-            (D2Q.subst tParamQ * PowerSeries.derivative ℚ tParamQ * vParamQ ^ (n + 1)))
+            (D2Q.subst tParamQ * PowerSeries.derivative tParamQ * vParamQ ^ (n + 1)))
         = (1 + PowerSeries.X) ^ 5 * ((1 - 2 * PowerSeries.X) ^ 3 *
-            (D2Q.subst tParamQ * (PowerSeries.derivative ℚ tParamQ * vParamQ ^ 2) *
+            (D2Q.subst tParamQ * (PowerSeries.derivative tParamQ * vParamQ ^ 2) *
               (1 + PowerSeries.X) ^ (3 * (n - 1)))) := by rw [hv]; ring
       _ = (1 - 2 * PowerSeries.X) ^ 4 * D2Q.subst tParamQ *
             ((1 + PowerSeries.X) ^ 7 * (1 + PowerSeries.X) ^ (3 * (n - 1))) := by
@@ -6006,9 +6006,6 @@ theorem oeisA385912_pow_three_succ_mod_72 :
   · obtain ⟨_, _, _, ha4, _, _, _, _, _, ha10⟩ := oeisA385912_initial_values
     simp only [pow_one, show 3 + 1 = 4 by omega, show 3 ^ 2 + 1 = 10 by omega, ha4, ha10]
     norm_num
-    rw [Nat.gcd_rec 288 18418392, show 18418392 % 288 = 216 by norm_num,
-      Nat.gcd_rec 216 288, show 288 % 216 = 72 by norm_num,
-      Nat.gcd_rec 72 216, show 216 % 72 = 0 by norm_num, Nat.gcd_zero_left]
 
 /-- Exact attained residue set of OEIS A385912 modulo `12`: over all `n >= 1`, `a(n) mod 12`
 attains precisely the seven classes `{0, 1, 3, 4, 7, 8, 9}` (witnessed by
