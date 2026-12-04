@@ -1,0 +1,52 @@
+{
+  "challenge_modules": [
+    "Challenge"
+  ],
+  "solution_modules": [
+    "Solution"
+  ],
+  "theorem_names": [
+    "OeisA385912.isOeisA385910Series_oeisA385910Series",
+    "OeisA385912.existsUnique_isOeisA385910Series",
+    "OeisA385912.oeisA385910_eq_zero_of_le",
+    "OeisA385912.oeisA385910_col_zero",
+    "OeisA385912.oeisA385911Series_functional_eq",
+    "OeisA385912.oeisA385910_col_one",
+    "OeisA385912.sum_oeisA385910_eq_catalan",
+    "OeisA385912.oeisA385910DiagSeries_zero_eq",
+    "OeisA385912.oeisA385910_main_diag",
+    "OeisA385912.oeisA385910DiagSeries_one_eq",
+    "OeisA385912.oeisA385912_closed_forms",
+    "OeisA385912.oeisA385912_eq_neg_subdiag",
+    "OeisA385912.oeisA385912Series_eq_neg_diagOne",
+    "OeisA385912.oeisA385912_initial_values",
+    "OeisA385912.oeisA385912_recurrence",
+    "OeisA385912.oeisA385912_pos_and_ratio_bounds",
+    "OeisA385912.tendsto_oeisA385912_ratio",
+    "OeisA385912.oeisA385910DiagSeries_two_param",
+    "OeisA385912.oeisA385910_second_subdiag",
+    "OeisA385912.oeisA385910DiagSeries_rational_param",
+    "OeisA385912.oeisA385912_padicValNat_law",
+    "OeisA385912.oeisA385912_two_adic_laws",
+    "OeisA385912.oeisA385912_mod_four_eq_choose",
+    "OeisA385912.isFibbinary_tfae",
+    "OeisA385912.oeisA385912_odd_iff",
+    "OeisA385912.oeisA385912_odd_iff_fibbinarySeq",
+    "OeisA385912.oeisA385912_odd_or_four_dvd",
+    "OeisA385912.oeisA385912_fibbinary_mod_four",
+    "OeisA385912.oeisA385912_mod_three_classification",
+    "OeisA385912.oeisA385912_mod_three_sumTwoDistinctPow3Seq",
+    "OeisA385912.oeisA385910_signed_subdiag_mod_three",
+    "OeisA385912.not_oeisA385912_literal_unsigned_mod_three",
+    "OeisA385912.oeisA385912_mod_nine_classification",
+    "OeisA385912.oeisA385912_pow_three_succ_mod_72",
+    "OeisA385912.oeisA385912_mod_twelve_image",
+    "OeisA385912.oeisA385912_pos_and_odd_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

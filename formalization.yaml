@@ -1,0 +1,301 @@
+version: "v0.4"
+
+project:
+  name: "oeis-a385912"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/oeis_a385912.tex establishing the exact single-binomial closed form
+    a(n) = ((25*n - 26) / (3*(3*n - 2))) * choose(3*n - 2, n - 1) (n >= 2,
+    a(1) = 1), algebraic generating function, first-order polynomial
+    recurrence, and all-order subdiagonal rationality for Paul D. Hanna's
+    sequence OEIS A385912 (a(n) = -A385910(n + 2, n), July 14, 2025) and
+    parent triangle OEIS A385910, together with boundary laws (OEIS A385911,
+    A000108, A001764), the universal Kummer p-adic valuation law, a complete
+    proof of Hanna's Fibbinary parity conjecture (C.1) and exact modulo-4
+    sign law, signed and unsigned resolutions of Hanna's modulo-3 conjectures
+    (C.2)-(C.3) (OEIS A038464), the modulo-9 four-stratum classification, the
+    sharp supercongruence a(3^k + 1) = 8 (mod 72), and the exact modulo-12
+    residue set {0, 1, 3, 4, 7, 8, 9}.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B83", "05A15", "11A07", "11B50", "11B65", "05A10"]
+
+sources:
+  - title: "Exact Closed Form, Subdiagonal Structure, and Complete Resolution of the Parity and Modulo-3 Conjectures for OEIS A385912"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/oeis_a385912.tex"
+    relationship: "other"
+    note: "Complete derivation of the algebraic generating function, single-binomial closed form, polynomial recurrence, growth laws, second-subdiagonal formula, and all-order subdiagonal rationality for OEIS A385912 and A385910, with full resolutions of Conjectures (C.1)-(C.3) and congruences modulo 4, 9, 12, and 72, formalized in Lean 4 with companion AMS LaTeX paper (paper/oeis_a385912.tex, paper/oeis_a385912.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Sequence A385912: A diagonal (unsigned) of triangle A385910; a(n) = -A385910(n+2,n) for n >= 1."
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A385912"
+    type: "other"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A385912 (July 14, 2025)"
+    relationship: "background"
+    note: "Defines OEIS A385912 as the unsigned subdiagonal a(n) = -A385910(n + 2, n) for n >= 1 and poses the Fibbinary parity conjecture (C.1) and the two modulo-3 conjectures (C.2) and (C.3)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sequence A385910: Triangle of coefficients T(n,k) of x^n*y^k in g.f. A(x,y) where A(x,y) = A(x^3 + 3*x*y*A(x,y)^3, y) / A(x^2 + 2*x*y*A(x,y)^2, y), read by rows."
+    authors:
+      - "Paul D. Hanna"
+    id: "https://oeis.org/A385910"
+    type: "other"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A385910 (July 14, 2025)"
+    relationship: "background"
+    note: "Introduces the bivariate self-substitution functional equation A(x, y) * A(x^2 + 2*x*y*A(x, y)^2, y) = A(x^3 + 3*x*y*A(x, y)^3, y) defining the parent triangle T(n, k), with column 1 in OEIS A385911, Catalan row sums in OEIS A000108, and ternary-tree main diagonal in OEIS A001764."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all thirty-six exported theorems in namespace
+    OeisA385912 across bivariate well-posedness, triangular support, column 0,
+    column 1 (OEIS A385911), and Catalan row sums (OEIS A000108); main
+    diagonal (OEIS A001764), first-subdiagonal algebraic generating function,
+    single-binomial and three-binomial closed forms, polynomial recurrence,
+    positivity, growth bounds, and asymptotic ratio 27/4 for OEIS A385912;
+    second-subdiagonal rational parameterization and binomial-sum formula and
+    all-order subdiagonal rationality; universal Kummer p-adic valuation law,
+    2-adic laws, proof of Hanna's Fibbinary parity conjecture (C.1) (OEIS
+    A003714), parity-divisibility dichotomy, and exact modulo-4 sign law; and
+    signed and unsigned resolutions of Hanna's modulo-3 conjectures
+    (C.2)-(C.3) (OEIS A038464), modulo-9 four-stratum classification, sharp
+    supercongruence a(3^k + 1) = 8 (mod 72), and exact modulo-12 residue set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization with Mathlib, kernel and axiom verification, comparator
+        checking, and AMS paper preparation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified statement fidelity against OEIS A385912 and OEIS A385910 (Paul D.
+    Hanna, July 14, 2025), checked zero-sorry and standard-axiom-only
+    compilation under mathlibStandardSet linters at default heartbeat limits,
+    verified Challenge.lean and Solution.lean via comparator with zero tactic
+    blocks in public definitions and theorem signatures, and checked alignment
+    with paper/oeis_a385912.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "OeisA385912.lean"
+    description: "Complete self-contained formalization of the exact closed form, subdiagonal theory, Kummer valuation laws, Fibbinary parity conjecture, and modulo-3, modulo-4, modulo-9, modulo-12, and modulo-72 theorems for OEIS A385912 and OEIS A385910."
+  - path: "Challenge.lean"
+    description: "Statement-only challenge module declaring the seventeen tactic-free public definitions and thirty-six exported target theorems for comparator verification."
+  - path: "Solution.lean"
+    description: "Solution entry point re-exporting OeisA385912 for comparator verification."
+
+alignment:
+  definitions: "matched"
+  statements:
+    - source: "Theorem 1.1(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.isOeisA385910Series_oeisA385910Series"
+      module: "OeisA385912"
+      status: "proved"
+      note: "The canonical bivariate series oeisA385910Series satisfies Paul D. Hanna's functional equation for OEIS A385910."
+    - source: "Theorem 1.1(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.existsUnique_isOeisA385910Series"
+      module: "OeisA385912"
+      status: "proved"
+      note: "There exists a unique formal power series A in Z[y][[x]] satisfying IsOeisA385910Series."
+    - source: "Theorem 1.1(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910_eq_zero_of_le"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Triangular support: T(n, k) = 0 for all n <= k."
+    - source: "Theorem 1.1(2) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910_col_zero"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Column 0 identity: T(1, 0) = 1 and T(n, 0) = 0 for every n != 1."
+    - source: "Theorem 1.1(3) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385911Series_functional_eq"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Column 1 series F(x) = sum_{m >= 1} T(m + 1, 1) x^m satisfies F(x) + F(x^2) - F(x^3) = x (OEIS A385911)."
+    - source: "Theorem 1.1(3), eq. (1.4) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910_col_one"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact 3-smooth formula for OEIS A385911: T(2^b * 3^c + 1, 1) = (-1)^b * choose(b + c, b) and T(m + 1, 1) = 0 otherwise."
+    - source: "Theorem 1.1(4) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.sum_oeisA385910_eq_catalan"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Catalan row sums: sum_{k=0}^{n-1} T(n, k) = catalan (n - 1) for all n >= 1 (OEIS A000108)."
+    - source: "Theorem 1.2(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910DiagSeries_zero_eq"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Main-diagonal ternary-tree equation D_0(t) = 1 + t * D_0(t)^3 and rational parameterization D_0(t(u)) = 1 + u."
+    - source: "Theorem 1.2(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910_main_diag"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Main-diagonal closed form (2*n + 1) * T(n + 1, n) = choose(3*n, n) for all n >= 0 (OEIS A001764)."
+    - source: "Theorem 1.2(2), eq. (1.6) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910DiagSeries_one_eq"
+      module: "OeisA385912"
+      status: "proved"
+      note: "First-subdiagonal algebraic generating function (1 - 3*t*D_0^2) * D_1 = -t * D_0 * (1 + 2*t*D_0^2)^2."
+    - source: "Theorem 1.2(3), eqs. (1.7)-(1.9) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_closed_forms"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact single-binomial and three-binomial closed forms for oeisA385912 n across all n >= 2 (with a(1) = 1)."
+    - source: "Theorem 1.2(3) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_eq_neg_subdiag"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Subdiagonal identification -T(n + 2, n) = a(n) for every n >= 1 (OEIS A385912)."
+    - source: "Theorem 1.2(3) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912Series_eq_neg_diagOne"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Generating-series identity sum_{n >= 1} a(n) t^n = -D_1(t) and agreement with IsOeisA385912Term."
+    - source: "Table 2 (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_initial_values"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Initial values a(1), ..., a(10) = 1, 8, 49, 296, 1815, 11284, 70924, 449616, 2869779, 18418400."
+    - source: "Theorem 1.2(4), eq. (1.10) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_recurrence"
+      module: "OeisA385912"
+      status: "proved"
+      note: "First-order polynomial recurrence 2*n*(2*n + 1)*(25*n - 26)*a(n + 1) = 3*(3*n - 2)*(3*n - 1)*(25*n - 1)*a(n) for n >= 2."
+    - source: "Theorem 1.2(5), eq. (1.11) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_pos_and_ratio_bounds"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Strict positivity a(n) >= 1 for n >= 1 and two-sided growth bounds 6*a(n) < a(n + 1) and 4*a(n + 1) < 27*a(n) for n >= 2."
+    - source: "Theorem 1.2(5) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.tendsto_oeisA385912_ratio"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Asymptotic ratio limit a(n + 1) / a(n) -> 27 / 4 as n -> infinity."
+    - source: "Theorem 1.3(1), eq. (1.12) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910DiagSeries_two_param"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Rational parameterization of the second subdiagonal D_2(t(u)) = u * Q_8(u) / ((1 + u)^6 * (1 - 2*u)^3) with Q_8(1/2) = 1125/64."
+    - source: "Theorem 1.3(2), eq. (1.13) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910_second_subdiag"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Explicit weighted-binomial formula for the second subdiagonal T(n + 3, n) for all n >= 1."
+    - source: "Theorem 1.3(3), eq. (1.14) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385910DiagSeries_rational_param"
+      module: "OeisA385912"
+      status: "proved"
+      note: "All-order subdiagonal rationality: (1 + u)^(e_m) * (1 - 2*u)^(2*m - 1) * D_m(t(u)) lies in u * Z[u] for every m >= 1."
+    - source: "Theorem 1.4(1), eq. (1.16) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_padicValNat_law"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Universal Kummer p-adic valuation law for v_p(a(n)) for every prime p and every n >= 2."
+    - source: "Theorem 1.4(2) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_two_adic_laws"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact 2-adic valuation formulas for v_2(a(n)) on odd and even indices n >= 2."
+    - source: "Theorem 1.4(3) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_mod_four_eq_choose"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Universal modulo-4 reduction a(n) = choose(3*n - 2, n - 1) (mod 4) for every n >= 1."
+    - source: "Theorem 1.4(4) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.isFibbinary_tfae"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Equivalence of bitwise, adjacent-bit, base-2 carry, and central-trinomial characterizations of IsFibbinary."
+    - source: "Theorem 1.4(5) (paper/oeis_a385912.tex); OEIS A385912 Conjecture (C.1) (Paul D. Hanna, July 14, 2025)"
+      lean: "OeisA385912.oeisA385912_odd_iff"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Proof of Conjecture (C.1): for every n >= 1, a(n) is odd iff n = 2*m + 1 for a Fibbinary integer m (OEIS A003714)."
+    - source: "Theorem 1.4(5) (paper/oeis_a385912.tex); OEIS A385912 Conjecture (C.1) (Paul D. Hanna, July 14, 2025)"
+      lean: "OeisA385912.oeisA385912_odd_iff_fibbinarySeq"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Canonical enumeration form of Conjecture (C.1): a(n) is odd iff n = 2 * fibbinarySeq k + 1 for some k >= 0."
+    - source: "Theorem 1.4(6) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_odd_or_four_dvd"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Strict parity-divisibility dichotomy: for every n >= 1, either a(n) is odd or 4 divides a(n) (excluding 2 mod 4)."
+    - source: "Theorem 1.4(7), eq. (1.17) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_fibbinary_mod_four"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact modulo-4 sign law a(2*m + 1) = (-1)^(isolatedHighOnes m) (mod 4) for every Fibbinary m."
+    - source: "Theorem 1.5(1) (paper/oeis_a385912.tex); OEIS A385912 Conjectures (C.2)-(C.3) (Paul D. Hanna, July 14, 2025)"
+      lean: "OeisA385912.oeisA385912_mod_three_classification"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Complete modulo-3 trichotomy for unsigned a(n): 2 mod 3 iff n = 3^k + 1, 1 mod 3 iff n = 1 or 2*(n - 1) = 3^i + 3^j (i < j), else 0 mod 3."
+    - source: "Theorem 1.5(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_mod_three_sumTwoDistinctPow3Seq"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Canonical OEIS A038464 enumeration form of the a(n) = 1 (mod 3) locus via sumTwoDistinctPow3Seq."
+    - source: "Theorem 1.5(2) (paper/oeis_a385912.tex); OEIS A385912 Conjectures (C.2)-(C.3) (Paul D. Hanna, July 14, 2025)"
+      lean: "OeisA385912.oeisA385910_signed_subdiag_mod_three"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Complete modulo-3 trichotomy for the signed subdiagonal T(n + 2, n) = -a(n), confirming (C.2) and (C.3) verbatim for T(n + 2, n)."
+    - source: "Theorem 1.5(1) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.not_oeisA385912_literal_unsigned_mod_three"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Explicit refutation of the literal unsigned modulo-3 statements (C.2) and (C.3) at n = 2 (a(2) = 8) and n = 1 (a(1) = 1)."
+    - source: "Theorem 1.5(3), eqs. (1.18)-(1.19) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_mod_nine_classification"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact four-stratum modulo-9 classification of all n >= 1 with 3 not dividing a(n) into residue classes {1, 4, 7, 8}, excluding 2 and 5 mod 9."
+    - source: "Theorem 1.5(4), eq. (1.20) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_pow_three_succ_mod_72"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Sharp universal supercongruence a(3^k + 1) = 8 (mod 72) for all k >= 0, with gcd(a(4) - 8, a(10) - 8) = 72."
+    - source: "Theorem 1.5(5), eq. (1.21) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_mod_twelve_image"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Exact attained residue set {a(n) mod 12 : n >= 1} = {0, 1, 3, 4, 7, 8, 9}."
+    - source: "Theorems 1.2(5) and 1.4(5) (paper/oeis_a385912.tex)"
+      lean: "OeisA385912.oeisA385912_pos_and_odd_iff"
+      module: "OeisA385912"
+      status: "proved"
+      note: "Combined strict positivity and Fibbinary parity theorem under the specification predicate IsOeisA385912Term for all n >= 1."
