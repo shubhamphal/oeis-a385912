@@ -15,6 +15,7 @@ Statement-only challenge module mirroring every public definition and exported t
 -/
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace OeisA385912
 

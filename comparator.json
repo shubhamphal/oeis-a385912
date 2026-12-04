@@ -1,10 +1,6 @@
 {
-  "challenge_modules": [
-    "Challenge"
-  ],
-  "solution_modules": [
-    "Solution"
-  ],
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
   "theorem_names": [
     "OeisA385912.isOeisA385910Series_oeisA385910Series",
     "OeisA385912.existsUnique_isOeisA385910Series",
@@ -43,10 +39,10 @@
     "OeisA385912.oeisA385912_mod_twelve_image",
     "OeisA385912.oeisA385912_pos_and_odd_iff"
   ],
+  "enable_nanoda": true,
   "permitted_axioms": [
     "propext",
     "Quot.sound",
     "Classical.choice"
-  ],
-  "enable_nanoda": true
+  ]
 }
